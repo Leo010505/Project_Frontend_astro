@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Search from "@/components/Search.astro";
 import { Users as UsersIcon } from "@lucide/astro";
 ---
 
@@ -11,6 +12,13 @@ import { Users as UsersIcon } from "@lucide/astro";
         Jugadores
       </h1>
     </header>
+
+    <div class="mt-6">
+      <Search 
+        placeholder="Buscar por nombre, posición o nacionalidad..." 
+        targetClass="player-card" 
+      />
+    </div>
 
     <section
       id="loading"
@@ -59,6 +67,9 @@ import { Users as UsersIcon } from "@lucide/astro";
 
   function renderRow(p: Player): HTMLLIElement {
     const li = document.createElement("li");
+    // Clase necesaria para que el componente Search lo identifique
+    li.className = "player-card"; 
+    
     const link = document.createElement("a");
     link.href = `/jugadores/ver?id=${encodeURIComponent(p.id)}`;
     link.className =
@@ -104,6 +115,7 @@ import { Users as UsersIcon } from "@lucide/astro";
     if (players.length === 0) {
       empty.hidden = false;
     } else {
+      // Cargamos los elementos y ahora el buscador ya podrá verlos
       list.replaceChildren(...players.map(renderRow));
       list.hidden = false;
     }
